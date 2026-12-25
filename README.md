@@ -2,13 +2,6 @@
 
 FitLog is a dark, no-nonsense gym companion. Browse a library of twelve workouts, open any lift to see its specs and instructions, lock it into today's plan (max five lifts), save lifts for later, and watch the day's minutes and calories add up.
 
-## Live API
-
-All data comes from the FitLog API:
-
-- All workouts: `https://api.abcz.workers.dev/api/fitlog`
-- Single workout: `https://api.abcz.workers.dev/api/fitlog/:id`
-
 ## Technologies Used
 
 - **Next.js (App Router)** — page routing, server components for data fetching
