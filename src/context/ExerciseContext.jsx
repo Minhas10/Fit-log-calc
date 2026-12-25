@@ -7,6 +7,7 @@ import React, {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { CheckCircle2 } from "lucide-react";
 
@@ -14,35 +15,39 @@ export const ExerciseContext = createContext({});
 
 export const useExercise = () => useContext(ExerciseContext);
 
+// localStorage theke data pora, na thakle faka list dibe
+const loadData = (key) => {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || [];
+  } catch (e) {
+    return [];
+  }
+};
+
 const ExerciseProvider = ({ children }) => {
-  const [todaysPlan, setTodaysPlan] = useState([]);
-  const [saveLater, setSaveLater] = useState([]);
-  const [doneIds, setDoneIds] = useState([]);
-  const [loaded, setLoaded] = useState(false);
+  const [todaysPlan, setTodaysPlan] = useState(() => loadData("fitlog-plan"));
+  const [saveLater, setSaveLater] = useState(() => loadData("fitlog-saved"));
+  const [doneIds, setDoneIds] = useState(() => loadData("fitlog-done"));
   const [toast, setToast] = useState("");
   const toastTimer = useRef(null);
 
-  // load saved data from localStorage when the app starts
-  useEffect(() => {
-    try {
-      const plan = JSON.parse(localStorage.getItem("fitlog-plan") || "[]");
-      const saved = JSON.parse(localStorage.getItem("fitlog-saved") || "[]");
-      const done = JSON.parse(localStorage.getItem("fitlog-done") || "[]");
-      setTodaysPlan(plan);
-      setSaveLater(saved);
-      setDoneIds(done);
-    } catch (e) {
-      // ignore broken localStorage data
-    }
-    setLoaded(true);
-  }, []);
+  // browser-e data load hoyeche kina, eta diye My Plan page loading dekhay
+  const loaded = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
-  // save to localStorage whenever plan/saveLater/done changes
+  // plan/saveLater/done change hole localStorage-e save kore rakhi
   useEffect(() => {
     if (!loaded) return;
-    localStorage.setItem("fitlog-plan", JSON.stringify(todaysPlan));
-    localStorage.setItem("fitlog-saved", JSON.stringify(saveLater));
-    localStorage.setItem("fitlog-done", JSON.stringify(doneIds));
+    try {
+      localStorage.setItem("fitlog-plan", JSON.stringify(todaysPlan));
+      localStorage.setItem("fitlog-saved", JSON.stringify(saveLater));
+      localStorage.setItem("fitlog-done", JSON.stringify(doneIds));
+    } catch (e) {
+      // ignore
+    }
   }, [loaded, todaysPlan, saveLater, doneIds]);
 
   const showToast = useCallback((message) => {

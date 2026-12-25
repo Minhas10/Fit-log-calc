@@ -8,7 +8,7 @@ import { useExercise } from "../context/ExerciseContext";
 
 const Navbar = () => {
   const pathname = usePathname();
-  const { todaysPlan, saveLater } = useExercise();
+  const { todaysPlan, saveLater, loaded } = useExercise();
 
   const isHomeActive = pathname === "/" || pathname.startsWith("/workLibrary");
   const isPlanActive = pathname.startsWith("/my-plan");
@@ -42,14 +42,14 @@ const Navbar = () => {
           <Link href="/my-plan" className="flex items-center gap-2 text-sm">
             <span className="hidden text-gray-300 sm:inline">Plan</span>
             <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-brand px-1 text-xs font-bold text-black">
-              {todaysPlan.length}
+              {loaded ? todaysPlan.length : 0}
             </span>
           </Link>
 
           <Link href="/my-plan" className="flex items-center gap-2 text-sm">
             <span className="hidden text-gray-400 sm:inline">Saved</span>
             <span className="flex h-6 min-w-6 items-center justify-center rounded-full border border-gray-600 px-1 text-xs text-gray-300">
-              {saveLater.length}
+              {loaded ? saveLater.length : 0}
             </span>
           </Link>
         </div>
