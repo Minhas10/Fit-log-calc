@@ -1,5 +1,7 @@
 import Image from "next/image";
 import React from "react";
+import { notFound } from "next/navigation";
+import ExerciseActions from "@/components/workoutsLibrary/ExerciseActions";
 
 const ExerciseDetailPage = async ({ params }) => {
     const { exerciseId } = await params;
@@ -7,6 +9,10 @@ const ExerciseDetailPage = async ({ params }) => {
     const res = await fetch(
         `https://api.abcz.workers.dev/api/fitlog/${exerciseId}`
     );
+
+    if (!res.ok) {
+        notFound();
+    }
 
     const exerciseData = await res.json();
 
@@ -18,7 +24,7 @@ const ExerciseDetailPage = async ({ params }) => {
 
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-start">
 
-                    <div className="relative h-[530px] w-full overflow-hidden rounded-xl">
+                    <div className="relative h-80 w-full overflow-hidden rounded-2xl sm:h-105 lg:h-130">
                         <Image
                             src={exerciseData.image}
                             alt={exerciseData.name}
@@ -31,7 +37,7 @@ const ExerciseDetailPage = async ({ params }) => {
                     <div>
 
                         {/* Name */}
-                        <h1 className="text-4xl font-black uppercase leading-tight tracking-wide lg:text-5xl">
+                        <h1 className="font-display text-4xl font-bold uppercase leading-tight lg:text-5xl">
                             {exerciseData.name}
                         </h1>
                         <p className="mt-4 max-w-2xl text-base leading-6 text-gray-400">
@@ -42,7 +48,7 @@ const ExerciseDetailPage = async ({ params }) => {
                             {exerciseData.muscleGroups.map((muscle) => (
                                 <span
                                     key={muscle}
-                                    className="rounded-full bg-lime-400 px-4 py-1.5 text-sm font-bold uppercase text-black"
+                                    className="rounded-full bg-brand px-4 py-1.5 text-sm font-bold uppercase text-black"
                                 >
                                     {muscle}
                                 </span>
@@ -141,13 +147,7 @@ const ExerciseDetailPage = async ({ params }) => {
                         </ol>
                         <div className="mt-7 flex flex-wrap gap-3">
 
-                        <button className="rounded-lg bg-lime-400 px-5 py-3 text-sm font-bold text-black transition hover:bg-lime-300">
-                            Add to today's plan
-                        </button>
-
-                        <button className="rounded-lg border border-white/20 px-5 py-3 text-sm text-gray-300 transition hover:bg-white/5">
-                            ♡ Save for later
-                        </button>
+                        <ExerciseActions exercise={exerciseData} />
 
                     </div>
 
