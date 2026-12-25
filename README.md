@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# FitLog — Workout Library
+
+FitLog is a dark, no-nonsense gym companion. Browse a library of twelve workouts, open any lift to see its specs and instructions, lock it into today's plan (max five lifts), save lifts for later, and watch the day's minutes and calories add up.
+
+## Live API
+
+All data comes from the FitLog API:
+
+- All workouts: `https://api.abcz.workers.dev/api/fitlog`
+- Single workout: `https://api.abcz.workers.dev/api/fitlog/:id`
+
+## Technologies Used
+
+- **Next.js (App Router)** — page routing, server components for data fetching
+- **React** — UI components and client-side state
+- **Tailwind CSS** — styling and responsive layout (mobile, tablet, desktop)
+- **Lucide React** — icons
+- **Context API + localStorage** — today's plan, saved workouts and done state survive a page reload
+
+## Features
+
+1. **Workout library** — Twelve lifts in a responsive grid with image, muscle-group tags, equipment, duration, calories and rating. Clicking a card opens the detail page.
+2. **Workout detail page** — Large image, key specs (equipment, difficulty, sets, reps, duration, calories, rating) and numbered instructions for every lift.
+3. **Today's plan (cap of 5)** — "Add to today's plan" locks a lift into the plan; the button disables itself at five lifts. A toast confirms every add.
+4. **My Plan page** — Live metrics (exercises, minutes, calories), Today's Plan / Saved tabs, and cards with View Details, Mark as Done and remove actions, each with toast feedback.
+5. **Saved for later** — Save any lift for later from the detail page and manage it from the Saved tab.
+6. **Search & sort** — Search workouts by name or muscle-group tag, and sort by duration, calories or rating in both the library and My Plan.
+7. **Live navbar badges** — Plan and Saved counters in the navbar update instantly as items are added or removed, and link to My Plan.
+8. **Persistence** — Plan, saved items and done marks are stored in localStorage, so everything survives a reload.
+9. **Loading, empty & 404 states** — Skeleton loading cards on the home page, a "Loading workouts…" state on My Plan, a friendly empty state, and a custom 404 page for unknown routes.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Pages
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Route | Description |
+| --- | --- |
+| `/` | Hero + workout library |
+| `/workLibrary/[exerciseId]` | Workout detail page |
+| `/my-plan` | Today's plan / saved workouts with metrics |
